@@ -101,20 +101,25 @@ def fazer_pedido():
         ))).click()
         time.sleep(1)
 
-        # Abre o dropdown de forma de pagamento
+        # Seleciona a forma de pagamento "Cartão de crédito" (label com radio)
+        label_pagamento = wait.until(EC.presence_of_element_located((
+            By.XPATH,
+            "//label[contains(@class, 'payment-manual__option-main')]"
+            "[.//span[contains(@class, 'payment-manual__label') and normalize-space()='Cartão de crédito']]"
+        )))
+        driver.execute_script("arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", label_pagamento)
         wait.until(EC.element_to_be_clickable((
-            By.XPATH, "//i[contains(@class, 'v-select__menu-icon')]"
-        ))).click()
-
-        # Seleciona "Cartão de crédito"
-        wait.until(EC.element_to_be_clickable((
-            By.XPATH, "//div[@role='option'][contains(., 'Cartão de crédito')]"
+            By.XPATH,
+            "//label[contains(@class, 'payment-manual__option-main')]"
+            "[.//span[contains(@class, 'payment-manual__label') and normalize-space()='Cartão de crédito']]"
         ))).click()
         time.sleep(1)
 
         # Botão confirmar final (robusto a mudança de preço)
         confirmar_button = wait.until(EC.element_to_be_clickable((
-            By.XPATH, "//button[@type='submit' and contains(., 'Confirmar')]"
+            By.XPATH,
+            "//div[contains(@class, 'checkout-sidebar__cta')]"
+            "//button[.//span[normalize-space()='Confirmar']]"
         )))
         if FINALIZAR_PEDIDO:
             confirmar_button.click()
