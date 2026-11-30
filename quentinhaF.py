@@ -55,10 +55,10 @@ def fazer_pedido():
             "//button[.//div[contains(@class, 'product-add-to-cart__text') and normalize-space(text())='Adicionar']]"
         ))).click()
 
-        # Botão veja meu pedido
+        # Botão ver sacola (barra do carrinho)
         wait.until(EC.element_to_be_clickable((
             By.XPATH,
-            "//a[.//span[contains(@class, 'amount-summary__button-text') and normalize-space(text())='Veja meu pedido']]"
+            "//a[contains(@class, 'cart-bar')][.//span[contains(@class, 'cart-bar__cta')]]"
         ))).click()
 
         # Botão retirada
